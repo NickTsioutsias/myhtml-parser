@@ -1,0 +1,6 @@
+<MYHTML>
+<body>
+    <p id="test">First paragraph</p>
+    <p id="test">Second paragraph with same ID</p>
+</body>
+</MYHTML>

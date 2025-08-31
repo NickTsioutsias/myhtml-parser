@@ -1,0 +1,7 @@
+<MYHTML>
+<body>
+    <form id="form1">
+        <input id="inp1" type="button">
+    </form>
+</body>
+</MYHTML>

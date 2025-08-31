@@ -1,0 +1,11 @@
+<MYHTML>
+<!-- This is a comment -->
+<body>
+    <!-- Another comment here -->
+    <p id="p1">Hello</p>
+    <!-- Multi-line
+         comment
+         here -->
+    <p id="p2">World</p>
+</body>
+</MYHTML>

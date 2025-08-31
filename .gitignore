@@ -1,0 +1,13 @@
+# Compiled files
+*.o
+*.exe
+myParser
+myParser.exe
+
+# Generated files from Flex/Bison
+lex.yy.c
+y.tab.c
+y.tab.h
+parser.tab.c
+parser.tab.h
+parser.output

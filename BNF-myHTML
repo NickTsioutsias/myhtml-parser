@@ -1,0 +1,153 @@
+# BNF Grammar for myHTML Language
+# ================================
+
+# Το πρόγραμμα (root)
+<document> ::= <MYHTML_element>
+
+# Το κύριο στοιχείο MYHTML
+<MYHTML_element> ::= "<MYHTML>" <MYHTML_content> "</MYHTML>"
+
+<MYHTML_content> ::= <head_element> <body_element>
+                   | <body_element>
+
+# HEAD section (προαιρετικό)
+<head_element> ::= "<head>" <head_content> "</head>"
+
+<head_content> ::= <title_element> <meta_list>
+
+<title_element> ::= "<title>" <text> "</title>"
+
+<meta_list> ::= <meta_element> <meta_list>
+              | ε  # ε = empty/κενό
+
+<meta_element> ::= "<meta" <meta_attributes> ">"
+
+<meta_attributes> ::= "charset=" <quoted_string>
+                    | "name=" <quoted_string> "content=" <quoted_string>
+
+# BODY section (υποχρεωτικό)
+<body_element> ::= "<body>" <body_content> "</body>"
+
+<body_content> ::= <body_items>
+                 | ε
+
+<body_items> ::= <body_item> <body_items>
+               | <body_item>
+
+<body_item> ::= <p_element>
+              | <a_element>
+              | <img_element>
+              | <form_element>
+              | <div_element>
+              | <comment>
+
+# Paragraph element
+<p_element> ::= "<p" <id_attr> <style_attr_opt> ">" <p_content> "</p>"
+
+<p_content> ::= <text>
+              | ε
+
+# Anchor/Link element
+<a_element> ::= "<a" <id_attr> "href=" <quoted_string> ">" <a_content> "</a>"
+
+<a_content> ::= <text>
+              | <img_element>
+              | <img_element> <text>
+              | <text> <img_element>
+              | ε
+
+# Image element (self-closing)
+<img_element> ::= "<img" <id_attr> <img_required_attrs> <img_optional_attrs> ">"
+
+<img_required_attrs> ::= "src=" <quoted_string> "alt=" <quoted_string>
+                       | "alt=" <quoted_string> "src=" <quoted_string>
+
+<img_optional_attrs> ::= "width=" <number> "height=" <number>
+                       | "height=" <number> "width=" <number>
+                       | "width=" <number>
+                       | "height=" <number>
+                       | ε
+
+# Form element
+<form_element> ::= "<form" <id_attr> <style_attr_opt> ">" <form_content> "</form>"
+
+<form_content> ::= <form_items>
+                 | <form_item>
+
+<form_items> ::= <form_item> <form_items>
+               | <form_item>
+
+<form_item> ::= <input_element>
+              | <label_element>
+
+# Input element (self-closing)
+<input_element> ::= "<input" <id_attr> <input_attrs> ">"
+
+<input_attrs> ::= "type=" <quoted_string> <input_optional_attrs>
+
+<input_optional_attrs> ::= "value=" <quoted_string> <style_attr_opt>
+                         | "style=" <quoted_string> <value_attr_opt>
+                         | "value=" <quoted_string>
+                         | "style=" <quoted_string>
+                         | ε
+
+<value_attr_opt> ::= "value=" <quoted_string>
+                   | ε
+
+# Label element
+<label_element> ::= "<label" <id_attr> "for=" <quoted_string> <style_attr_opt> ">" <label_content> "</label>"
+
+<label_content> ::= <text>
+                  | ε
+
+# Div element
+<div_element> ::= "<div" <id_attr> <style_attr_opt> ">" <div_content> "</div>"
+
+<div_content> ::= <div_items>
+                | ε
+
+<div_items> ::= <div_item> <div_items>
+              | <div_item>
+
+<div_item> ::= <p_element>
+             | <a_element>
+             | <img_element>
+             | <form_element>
+             | <comment>
+
+# Attributes
+<id_attr> ::= "id=" <quoted_string>
+
+<style_attr_opt> ::= "style=" <quoted_string>
+                   | ε
+
+# Comments
+<comment> ::= "<!--" <comment_text> "-->"
+
+# Basic tokens/terminals
+<quoted_string> ::= '"' <string_content> '"'
+                  | "'" <string_content> "'"
+
+<string_content> ::= <alphanumeric>
+                   | <alphanumeric> <string_content>
+
+<text> ::= <any_character>
+         | <any_character> <text>
+
+<number> ::= <digit>
+           | <digit> <number>
+
+<alphanumeric> ::= <letter> | <digit> | "_" | "-" | "." | "/" | ":" | "#"
+
+<letter> ::= "a" | "b" | ... | "z" | "A" | "B" | ... | "Z"
+
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+<any_character> ::= # Οποιοσδήποτε χαρακτήρας εκτός από < και >
+
+<comment_text> ::= # Οποιοσδήποτε χαρακτήρας εκτός από τη σειρά -->
+
+# Σημειώσεις:
+# - ε σημαίνει κενό (empty production)
+# - Τα attributes μπορεί να εμφανίζονται με οποιαδήποτε σειρά όπου αναφέρεται στις προδιαγραφές
+# - Τα tags είναι case-sensitive

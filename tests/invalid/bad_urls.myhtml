@@ -1,0 +1,9 @@
+<MYHTML>
+<body>
+<a id="link1" href="not_a_valid_url">Bad link</a>
+<img id="img1" src="also_bad" alt="Image">
+<a id="link2" href="#nonexistent">Anchor to nowhere</a>
+<a id="link3" href="https://www.example.com">Good link</a>
+<img id="img2" src="images/photo.jpg" alt="Good image">
+</body>
+</MYHTML>

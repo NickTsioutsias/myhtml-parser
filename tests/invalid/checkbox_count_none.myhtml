@@ -1,0 +1,8 @@
+<MYHTML>
+<body>
+<form id="form1" checkbox_count="1">
+<input id="txt1" type="text">
+<input id="sub1" type="submit">
+</form>
+</body>
+</MYHTML>

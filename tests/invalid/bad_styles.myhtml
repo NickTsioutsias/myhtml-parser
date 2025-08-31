@@ -1,0 +1,9 @@
+<MYHTML>
+<body>
+<p id="p1" style="color:red">Good style</p>
+<p id="p2" style="font_size:14px; color:blue">Good multiple styles</p>
+<p id="p3" style="invalid_property:value">Bad property</p>
+<p id="p4" style="font_size:14">Missing px or %</p>
+<div id="d1" style="background_color:white; font_family:Arial">Good div style</div>
+</body>
+</MYHTML>

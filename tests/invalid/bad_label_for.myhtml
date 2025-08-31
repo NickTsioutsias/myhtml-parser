@@ -1,0 +1,9 @@
+<MYHTML>
+<body>
+<form id="form1">
+<label id="lbl1" for="nonexistent">Bad label</label>
+<input id="inp1" type="text">
+<label id="lbl2" for="inp1">Good label</label>
+</form>
+</body>
+</MYHTML>
